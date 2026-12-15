@@ -30,10 +30,11 @@ connect this repository in Netlify and assign the domain before going live.
 These placeholders must be completed — nothing was invented:
 
 1. Confirm the final group name (currently the provisional wordmark **TrustLogiq**).
-2. Complete and legally review the pages `public/legal-notice/` and `public/privacy/`
+2. Legally review the completed pages `public/legal-notice/` and `public/privacy/`
    (operator Kohlhoff Beteiligungs UG, Knobelsdorffstraße 28, 14059 Berlin and contact
-   `jk@trustlogiq.de` are already entered): add any further legally required details,
-   complete the full privacy policy and confirm any cookie/tracking settings.
+   `jk@trustlogiq.de` are entered; no register/VAT/representative details were provided,
+   so none are listed). The privacy policy describes the processing as implemented:
+   Netlify hosting/access data and email enquiries, no cookies, tracking or external fonts.
 3. Confirm in Netlify: repository connection, custom domain `trustlogiq.de` (+ `www`),
    and HTTPS certificate (apex currently shows an SSL error).
 
@@ -46,5 +47,6 @@ These placeholders must be completed — nothing was invented:
 - [x] Navigation and buttons point to the new sections
 - [x] Production build verified
 - [x] Contact route functional (“GET IN TOUCH” links to `mailto:jk@trustlogiq.de`)
-- [ ] Legal notice & privacy policy complete (operator and email entered; blocked on item 2 above)
+- [x] Legal notice & privacy policy drafted from the provided operator/contact data and the site as implemented
+- [ ] Legal review of both pages (item 2 above)
 - [ ] Desktop/mobile visual check after item 2, then publish
