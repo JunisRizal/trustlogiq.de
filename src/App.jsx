@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -80,34 +80,6 @@ const PRINCIPLES = [
 
 function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
-  const bandVideoRef = useRef(null)
-
-  // Load and play the band video only while it is near the viewport;
-  // pause it off-screen and never autoplay for reduced-motion users.
-  useEffect(() => {
-    const video = bandVideoRef.current
-    if (!video) return undefined
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            if (!video.getAttribute('src')) {
-              video.setAttribute('src', video.dataset.src)
-            }
-            if (!reducedMotion) {
-              video.play().catch(() => {})
-            }
-          } else {
-            video.pause()
-          }
-        })
-      },
-      { threshold: 0.15 },
-    )
-    observer.observe(video)
-    return () => observer.disconnect()
-  }, [])
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
@@ -273,24 +245,12 @@ function App() {
       </section>
 
       {/* Visual band between Approach and Partnerships (like General Atlantic's
-          "turning-world" cover). Background video: seals diving underwater in
-          South Africa by Zlatin Georgiev via Pexels (Free License), transcoded
-          to a seamless ping-pong loop. Purely decorative. */}
+          "turning-world" cover): animated earth background, purely decorative. */}
       <div
         className="relative overflow-hidden h-[clamp(260px,42vh,480px)]"
         aria-hidden="true"
       >
-        <video
-          ref={bandVideoRef}
-          className="absolute inset-0 h-full w-full object-cover"
-          data-src="/videos/seal-loop.mp4"
-          poster="/videos/seal-poster.jpg"
-          muted
-          loop
-          playsInline
-          preload="none"
-          tabIndex={-1}
-        />
+        <div className="kenburns-bg" />
         <div className="sunrise-glow" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#101B2A]/45 via-transparent to-[#101B2A]/55" />
       </div>

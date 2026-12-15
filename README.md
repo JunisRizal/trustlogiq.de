@@ -8,9 +8,6 @@ Corporate one-page website for **trustlogiq.de**, repositioned from the former
   promises, no invented portfolio companies, investors or track record.
 - **Preserved:** existing earth/world hero background (`public/hero-bg.png`), hero animation
   styles, overall layout/spacing and the TrustLogiq logo.
-- **Media credit:** the visual band video (`public/videos/seal-loop.mp4`) shows seals diving
-  underwater in South Africa by Zlatin Georgiev via Pexels (Free License), transcoded to a
-  1080p ping-pong loop; poster frame from the same clip.
 - **Content:** hero, About, Investment Focus, Investment Approach, Partnerships, Contact and
   footer as defined in the project briefing (15 Dec 2026).
 
