@@ -412,6 +412,31 @@ html {
   backdrop-filter: blur(2px);
 }
 
+/* Slow Ken Burns drift over the earth image (Partnerships background).
+   Pseudo-motion without a video file: the existing hero image zooms very
+   slowly between two states. Disabled for reduced-motion users below. */
+.kenburns-bg {
+  position: absolute;
+  inset: -6%;
+  background-image: url('/hero-bg.png');
+  background-size: cover;
+  background-position: 50% 40%;
+  background-repeat: no-repeat;
+  animation: kenburns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes kenburns {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.18) translateY(-2.5%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns-bg {
+    animation: none;
+  }
+}
+
 /* Design polish: balanced headings, visible focus, brand-coloured selection */
 h1,
 h2 {
