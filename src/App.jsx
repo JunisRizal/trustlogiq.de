@@ -288,7 +288,7 @@ function App() {
       <footer className="border-t border-border/40 py-8 section-overlay">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center space-x-3 mb-4">
-            <img src={logo} alt={GROUP_NAME} className="h-8 w-auto" />
+            <img src={logo} alt={GROUP_NAME} className="h-10 w-auto" />
           </div>
           <p className="font-semibold mb-1">{GROUP_NAME}</p>
           <p className="text-muted-foreground mb-4">Independent Private Investment Group</p>
