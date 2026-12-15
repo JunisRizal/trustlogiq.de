@@ -21,19 +21,21 @@ npm run build # production build into dist/
 
 ## Deployment (trustlogiq.de)
 
-Static Vite/React build on Netlify (`netlify.toml`: build `npm run build`, publish `dist/`).
+Production hosting is **GitHub Pages** (workflow `.github/workflows/pages.yml` builds
+`dist/` with `pnpm install --frozen-lockfile` + `npm run build` and deploys on every push
+to `main`). This repository is therefore public; it contains no secrets.
 
-- Netlify project: **trustlogiq-de** (`71b20a01-28a3-46fc-b655-0c7853ee2c83`),
-  production URL <https://trustlogiq-de.netlify.app> (live).
-- Custom domain `trustlogiq.de` is not assigned yet: Netlify rejects it with
-  “custom_domain / domain_aliases: is owned by another account” — the domain is still
-  claimed by an older Netlify project (`celiphili-llm`, likely under a different Netlify
-  login). Free it by removing the domain from that project (in the account that owns it)
-  or via Netlify Support, then assign it to trustlogiq-de. The apex DNS record already
-  points to Netlify (A `75.2.60.5`); afterwards, change the `www` CNAME at the registrar
-  (UDAG) from `celiphili-llm.netlify.app` to `trustlogiq-de.netlify.app`.
-- Deploys are currently manual (`netlify deploy --prod --dir dist` after `npm run build`);
-  for deploy-on-push, link this repository in the project's continuous-deployment settings.
+DNS at the registrar (United Domains/UDAG) for the custom domain — mail records
+(MX `mx00/mx01.udag.de`, SPF TXT) must remain unchanged:
+
+- Apex `trustlogiq.de`: A records `185.199.108.153`, `185.199.109.153`,
+  `185.199.110.153`, `185.199.111.153` (replace the former Netlify A `75.2.60.5`).
+- `www.trustlogiq.de`: CNAME `junisrizal.github.io` (replace `celiphili-llm.netlify.app`).
+
+A mirror build also remains deployed on Netlify (project **trustlogiq-de**,
+<https://trustlogiq-de.netlify.app>), but the custom domain cannot be assigned there:
+Netlify rejects it with “is owned by another account” because an older, inaccessible
+Netlify project (`celiphili-llm`) still claims it.
 
 ## Open items before publication
 
@@ -44,10 +46,10 @@ These placeholders must be completed — nothing was invented:
    (operator Kohlhoff Beteiligungs UG, Knobelsdorffstraße 28, 14059 Berlin and contact
    `jk@trustlogiq.de`, HRB 202248 B, VAT ID 27 / 391 / 50036 and EORI No.
    DE430340873935521 are entered). The privacy policy describes the processing as implemented:
-   Netlify hosting/access data and email enquiries, no cookies, tracking or external fonts.
-3. Free the custom domain `trustlogiq.de` in Netlify (see Deployment above), assign it
-   (plus `www`) and let Netlify provision the HTTPS certificate; optionally link this
-   repository for deploy-on-push.
+   GitHub Pages hosting/access data and email enquiries, no cookies, tracking or external fonts.
+3. Point the DNS records at United Domains to GitHub Pages (see Deployment above) and,
+   once GitHub has provisioned the certificate, enable “Enforce HTTPS” in the repo's
+   Pages settings.
 
 ## Quality checklist (briefing §8)
 
