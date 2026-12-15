@@ -47,9 +47,10 @@ These placeholders must be completed — nothing was invented:
    `jk@trustlogiq.de`, HRB 202248 B, VAT ID 27 / 391 / 50036 and EORI No.
    DE430340873935521 are entered). The privacy policy describes the processing as implemented:
    GitHub Pages hosting/access data and email enquiries, no cookies, tracking or external fonts.
-3. Point the DNS records at United Domains to GitHub Pages (see Deployment above) and,
-   once GitHub has provisioned the certificate, enable “Enforce HTTPS” in the repo's
-   Pages settings.
+3. DNS at United Domains updated and verified (apex A → GitHub Pages IPs,
+   `www` CNAME → `junisrizal.github.io`; MX/SPF unchanged). Remaining: GitHub's TLS
+   certificate provision (automatic after DNS propagation) and enabling
+   “Enforce HTTPS” in the repo's Pages settings once the certificate is issued.
 
 ## Quality checklist (briefing §8)
 
