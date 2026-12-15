@@ -446,7 +446,7 @@ html {
     rgba(255, 110, 40, 0.22) 48%,
     transparent 70%
   );
-  animation: sunrise 16s ease-in-out infinite alternate;
+  animation: sunrise 12s ease-in-out infinite alternate;
 }
 
 @keyframes sunrise {
