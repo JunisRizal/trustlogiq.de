@@ -32,8 +32,8 @@ These placeholders must be completed — nothing was invented:
 1. Confirm the final group name (currently the provisional wordmark **TrustLogiq**).
 2. Legally review the completed pages `public/legal-notice/` and `public/privacy/`
    (operator Kohlhoff Beteiligungs UG, Knobelsdorffstraße 28, 14059 Berlin and contact
-   `jk@trustlogiq.de` are entered; no register/VAT/representative details were provided,
-   so none are listed). The privacy policy describes the processing as implemented:
+   `jk@trustlogiq.de`, HRB 202248 B, VAT ID 27 / 391 / 50036 and EORI No.
+   DE430340873935521 are entered). The privacy policy describes the processing as implemented:
    Netlify hosting/access data and email enquiries, no cookies, tracking or external fonts.
 3. Confirm in Netlify: repository connection, custom domain `trustlogiq.de` (+ `www`),
    and HTTPS certificate (apex currently shows an SSL error).
