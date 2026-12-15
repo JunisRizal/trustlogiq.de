@@ -1,125 +1,50 @@
-# TrustLogiq Blue - Live Crypto Data API
+# TrustLogiq — Independent Private Investment Group
 
-## Overview
-TrustLogiq Blue provides real-time cryptocurrency data aggregation from multiple sources including Coinglass, AgentCeli, and Santiment APIs. The system offers live data feeds for funding rates, prices, social sentiment, and market metrics.
+Corporate one-page website for **trustlogiq.de**, repositioned from the former
+`app.trustlogiq.store` landing page (GitHub: `JunisRizal/Celiblue`, kept unchanged as backup).
 
-## Live API Endpoints
+- **Positioning:** “Independent by nature. Selective by conviction.” — an independent private
+  investment group investing primarily its own capital. No public capital raising, no return
+  promises, no invented portfolio companies, investors or track record.
+- **Preserved:** existing earth/world hero background (`public/hero-bg.png`), hero animation
+  styles, overall layout/spacing and the TrustLogiq logo.
+- **Content:** hero, About, Investment Focus, Investment Approach, Partnerships, Contact and
+  footer as defined in the project briefing (15 Dec 2026).
 
-### Base URL
-- **Production**: `https://app.trustlogiq.store`
-- **Development**: `http://localhost:8888`
+## Development
 
-### Available Endpoints
-
-#### Primary Data Endpoints
-- **`/api/v1/live-data`** - Combined TrustLogiq metrics + Coinglass + AgentCeli data
-- **`/api/v1/btc-open-interest`** - Specific BTC funding rates from Coinglass
-- **`/api/v1/crypto-prices`** - Live BTC/ETH/SOL/XRP prices from AgentCeli
-- **`/api/v1/shareable-data`** - All sources combined (TrustLogiq + Coinglass + AgentCeli + Santiment)
-- **`/api/v1/health`** - System status and service availability
-
-### Complete API URLs (Production)
-```
-https://app.trustlogiq.store/api/v1/live-data
-https://app.trustlogiq.store/api/v1/btc-open-interest
-https://app.trustlogiq.store/api/v1/crypto-prices
-https://app.trustlogiq.store/api/v1/shareable-data
-https://app.trustlogiq.store/api/v1/health
+```bash
+npm install   # or: pnpm install (pnpm-lock.yaml is committed)
+npm run dev
+npm run build # production build into dist/
 ```
 
-## Data Sources
+## Deployment (trustlogiq.de)
 
-### 1. Coinglass Service
-- **BTC & ETH funding rates** from Binance
-- **Rate limiting**: 30-second intervals
-- **Real-time polling** with subscription model
-- **Supported coins** endpoint
+Static Vite/React build, deployed via Netlify (`netlify.toml`: build `npm run build`,
+publish `dist/`). The domain `trustlogiq.de` already points to Netlify (DNS via UDAG);
+connect this repository in Netlify and assign the domain before going live.
 
-### 2. AgentCeli Service
-- **Live crypto prices** for BTC, ETH, SOL, XRP
-- **Market metrics**: Total market cap, Fear & Greed index
-- **Multi-environment support**: Netlify functions + local fallback
-- **Exchange aggregation** for detailed price data
+## Open items before publication
 
-### 3. Santiment Service
-- **Social sentiment analysis** for BTC & ETH
-- **Social volume trends** and engagement metrics
-- **Trending words/topics** (24h cycles)
-- **Price data** with historical trends
-- **Multi-asset comparisons** and rankings
+These placeholders must be completed — nothing was invented:
 
-## Available Data Points
+1. Confirm the final group name (currently the provisional wordmark **TrustLogiq**).
+2. Add a real, reachable contact address for the “GET IN TOUCH” button in
+   `src/App.jsx` (currently disabled; no address is published yet).
+3. Replace the placeholder pages `public/legal-notice/` and `public/privacy/` with the
+   legally reviewed operator information, privacy policy and any cookie/tracking settings.
+4. Confirm in Netlify: repository connection, custom domain `trustlogiq.de` (+ `www`),
+   and HTTPS certificate (apex currently shows an SSL error).
 
-✅ **BTC/ETH Funding Rates** (Coinglass)  
-✅ **Live Crypto Prices** (AgentCeli)  
-✅ **Market Cap & Fear/Greed** (AgentCeli)  
-✅ **Social Sentiment** (Santiment)  
-✅ **Social Volume Trends** (Santiment)  
-✅ **Trending Topics** (Santiment)  
-✅ **Multi-asset Analysis** (Santiment)  
-✅ **Real-time Data Aggregation**  
-✅ **External API Endpoints**  
+## Quality checklist (briefing §8)
 
-## API Response Format
-
-All endpoints return JSON with standardized format:
-```json
-{
-  "success": true,
-  "timestamp": "2025-01-23T10:30:00.000Z",
-  "data": {
-    // Endpoint-specific data
-  },
-  "source": "endpoint-name"
-}
-```
-
-## CORS Support
-All API endpoints include CORS headers for cross-origin requests:
-- `Access-Control-Allow-Origin: *`
-- `Access-Control-Allow-Methods: GET, OPTIONS`
-- `Access-Control-Allow-Headers: Content-Type`
-
-## Update Intervals
-- **Coinglass**: 30 seconds (API rate limit)
-- **AgentCeli**: 60 seconds
-- **Santiment**: 5 minutes
-- **Live Data Service**: 5 seconds (UI updates)
-
-## Usage for Internal Systems
-
-These API endpoints can be used by other internal systems to access live crypto data. All endpoints are designed for high-frequency access with proper caching and rate limiting.
-
-### Example Usage
-```javascript
-// Get all live data
-fetch('https://app.trustlogiq.store/api/v1/live-data')
-  .then(response => response.json())
-  .then(data => console.log(data));
-
-// Get specific BTC funding rates
-fetch('https://app.trustlogiq.store/api/v1/btc-open-interest')
-  .then(response => response.json())
-  .then(data => console.log(data));
-```
-
-## Deployment
-- **Platform**: Netlify
-- **Functions**: Serverless functions handle API routing
-- **Build**: Automatic deployment from main branch
-- **Environment**: Node.js 18
-
-## Project Structure
-```
-src/
-├── api/
-│   └── dataEndpoints.js          # API endpoint handlers
-├── components/
-│   ├── LiveCryptoData.jsx        # BTC/ETH funding rates UI
-│   └── SocialInsightsComponent.jsx # Social metrics UI
-└── services/
-    ├── coinglassService.js       # Coinglass API integration
-    ├── agentceliService.js       # AgentCeli API integration
-    ├── santimentService.js       # Santiment API integration
-    └── liveDataService.js        # Central data orchestration
-```
+- [x] Earth/world hero background unchanged, hero animation styles kept
+- [x] All former crypto / augmented-intelligence product copy removed
+      (live-data components, services, API functions and API docs are not part of this site)
+- [x] New texts (briefing §6) and meta data (§9) implemented
+- [x] Navigation and buttons point to the new sections
+- [x] Production build verified
+- [ ] Contact route functional (blocked on item 2 above)
+- [ ] Legal notice & privacy policy complete (blocked on item 3 above)
+- [ ] Desktop/mobile visual check after item 2/3, then publish

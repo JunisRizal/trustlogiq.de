@@ -1,237 +1,204 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { 
-  Zap, 
-  BarChart3, 
-  Wallet, 
-  MessageSquare, 
-  ArrowUpDown, 
-  Brain, 
-  Bell, 
-  Search,
-  Activity
+import {
+  Building2,
+  Cpu,
+  Layers,
+  Compass,
+  Target,
+  Scale,
+  Hourglass,
+  Menu,
+  X,
 } from 'lucide-react'
 import logo from './assets/TLlogolowqual.png'
-import LiveCryptoData from './components/LiveCryptoData'
-import SocialInsightsComponent from './components/SocialInsightsComponent'
 import './App.css'
 
+const GROUP_NAME = 'TrustLogiq'
+
+const NAV_ITEMS = [
+  { label: 'ABOUT', href: '#about' },
+  { label: 'INVESTMENT FOCUS', href: '#focus' },
+  { label: 'APPROACH', href: '#approach' },
+  { label: 'PARTNERSHIPS', href: '#partnerships' },
+  { label: 'CONTACT', href: '#contact' },
+]
+
+const FOCUS_AREAS = [
+  {
+    number: '01',
+    title: 'Businesses & Ventures',
+    description:
+      'Selective engagement with businesses and entrepreneurial ventures offering distinctive potential for sustainable development and long-term value creation.',
+    icon: <Building2 className="w-8 h-8" />,
+  },
+  {
+    number: '02',
+    title: 'Technology & Innovation',
+    description:
+      'Exploring opportunities across artificial intelligence, digital infrastructure, emerging technologies and evolving business models.',
+    icon: <Cpu className="w-8 h-8" />,
+  },
+  {
+    number: '03',
+    title: 'Digital & Alternative Assets',
+    description:
+      'Evaluating selected opportunities in digital assets and alternative investment markets through an independent and risk-conscious perspective.',
+    icon: <Layers className="w-8 h-8" />,
+  },
+]
+
+const PRINCIPLES = [
+  {
+    number: '01',
+    title: 'Independent Thinking',
+    description: 'Decisions shaped by independent analysis rather than market sentiment.',
+    icon: <Compass className="w-8 h-8" />,
+  },
+  {
+    number: '02',
+    title: 'Selective Engagement',
+    description: 'A focused approach to opportunities with a clear strategic rationale.',
+    icon: <Target className="w-8 h-8" />,
+  },
+  {
+    number: '03',
+    title: 'Analytical Discipline',
+    description: 'Thorough evaluation of potential, fundamentals and associated risks.',
+    icon: <Scale className="w-8 h-8" />,
+  },
+  {
+    number: '04',
+    title: 'Long-Term Perspective',
+    description: 'Emphasis on sustainable development rather than short-term momentum.',
+    icon: <Hourglass className="w-8 h-8" />,
+  },
+]
+
 function App() {
-  const [activeCard, setActiveCard] = useState(null)
-  const [currentTime, setCurrentTime] = useState(new Date())
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date())
-    }, 1000)
-    return () => clearInterval(timer)
-  }, [])
-
-  const features = [
-    {
-      id: 'whale-alerts',
-      title: 'Whale Alerts',
-      description: 'Get instant notifications when large cryptocurrency transactions occur, helping you stay ahead of market movements.',
-      icon: <Wallet className="w-8 h-8" />,
-      status: 'Coming Soon'
-    },
-    {
-      id: 'sentiment-analysis',
-      title: 'Sentiment Analysis',
-      description: 'Monitor market sentiment through social media and news analysis to gauge market mood and predict trends.',
-      icon: <MessageSquare className="w-8 h-8" />,
-      status: 'Coming Soon'
-    },
-    {
-      id: 'exchange-flow',
-      title: 'Exchange Flow Monitoring',
-      description: 'Track BTC and ETH inflows and outflows from major exchanges to understand market dynamics.',
-      icon: <ArrowUpDown className="w-8 h-8" />,
-      status: 'Coming Soon'
-    },
-    {
-      id: 'ai-insights',
-      title: 'AI Insights',
-      description: 'Leverage artificial intelligence to analyze market patterns and predict potential price movements.',
-      icon: <Brain className="w-8 h-8" />,
-      status: 'Coming Soon'
-    },
-    {
-      id: 'indicator-alerts',
-      title: 'Indicator Alerts',
-      description: 'Receive real-time alerts based on technical indicators and custom trading signals.',
-      icon: <Bell className="w-8 h-8" />,
-      status: 'Coming Soon'
-    },
-    {
-      id: 'market-scanner',
-      title: 'Market Scanner',
-      description: 'Comprehensive scanning tools for identifying opportunities across cryptocurrency markets.',
-      icon: <Search className="w-8 h-8" />,
-      status: 'Coming Soon'
-    }
-  ]
-
-  const liveData = [
-    { symbol: 'BTC', price: '$107,433', change: '+0.88%', positive: true },
-    { symbol: 'ETH', price: '$2,443', change: '+0.07%', positive: true }
-  ]
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
-      {/* Header */}
+      {/* Header / Navigation – Block 01 */}
       <header className="border-b border-border/40 backdrop-blur-sm bg-background/80 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <img src={logo} alt="TRusTLogIQ" className="h-12 w-auto" />
-            </div>
-            <div className="flex items-center space-x-4">
-              <Button variant="outline" size="sm" className="enhanced-glow">
-                <Activity className="w-4 h-4 mr-2" />
-                Live Data
-              </Button>
-              <Button size="sm" className="enhanced-glow">
-                Get Started
-              </Button>
-            </div>
+          <div className="flex items-center justify-between gap-4">
+            <a href="#top" aria-label={`${GROUP_NAME} home`} className="shrink-0">
+              <img src={logo} alt={GROUP_NAME} className="h-12 w-auto" />
+            </a>
+            <nav aria-label="Primary" className="hidden md:flex items-center gap-6">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-xs tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <button
+              type="button"
+              className="md:hidden p-2 text-muted-foreground hover:text-foreground"
+              aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'}
+              aria-expanded={mobileNavOpen}
+              onClick={() => setMobileNavOpen((open) => !open)}
+            >
+              {mobileNavOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
+          {mobileNavOpen && (
+            <nav aria-label="Mobile" className="md:hidden flex flex-col gap-3 pt-4 pb-2">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileNavOpen(false)}
+                  className="text-sm tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          )}
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="hero-background py-20 lg:py-32 relative">
+      {/* Hero – Block 02 (existing earth/world background and animation preserved) */}
+      <section id="top" className="hero-background py-20 lg:py-32 relative">
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="max-w-4xl mx-auto">
+            <p className="text-xs lg:text-sm tracking-[0.18em] sm:tracking-[0.3em] text-primary mb-6 px-2 leading-relaxed">
+              INDEPENDENT PRIVATE INVESTMENT GROUP
+            </p>
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
-              <span className="text-animate">Augmented Intelligence</span> for
-              <span className="text-primary block mt-2 text-glow">Crypto Analysis</span>
+              <span className="text-animate">Independent by nature.</span>
+              <span className="text-primary block mt-2">Selective by conviction.</span>
             </h1>
             <p className="text-xl lg:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Get real-time insights and alerts on market movements with our advanced AI-powered crypto analysis platform.
+              We identify and pursue opportunities across businesses, technologies and emerging
+              markets — guided by independent thinking and a long-term perspective.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="enhanced-glow text-lg px-8 py-6">
-                <Zap className="w-5 h-5 mr-2" />
-                Activate Alerts
-              </Button>
-              <Button size="lg" variant="outline" className="enhanced-glow text-lg px-8 py-6">
-                <BarChart3 className="w-5 h-5 mr-2" />
-                View Dashboard
+              <Button asChild size="lg" className="enhanced-glow text-lg px-8 py-6">
+                <a href="#approach">OUR APPROACH</a>
               </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Live Data Section */}
-      <section className="py-12 section-overlay">
+      {/* About – Block 03 (replaces former live-market-data area) */}
+      <section id="about" className="py-20 section-overlay scroll-mt-24">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold mb-2">Live Market Data</h2>
-            <p className="text-muted-foreground">Real-time cryptocurrency prices and market movements</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {liveData.map((crypto) => (
-              <Card key={crypto.symbol} className="card-hover enhanced-glow card-background-blur">
-                <CardContent className="p-6 text-center">
-                  <div className="text-2xl font-bold text-primary mb-2">{crypto.symbol}</div>
-                  <div className="text-3xl font-bold mb-2">{crypto.price}</div>
-                  <Badge variant={crypto.positive ? "default" : "destructive"} className="text-sm">
-                    {crypto.change}
-                  </Badge>
-                </CardContent>
-              </Card>
-            ))}
-            <Card className="card-hover pulse-glow card-background-blur">
-              <CardContent className="p-6 text-center">
-                <div className="text-lg font-semibold text-muted-foreground mb-2">Last Updated</div>
-                <div className="text-xl font-bold">{currentTime.toLocaleTimeString()}</div>
-                <Badge variant="outline" className="mt-2">Live</Badge>
-              </CardContent>
-            </Card>
-            <Card className="card-hover enhanced-glow card-background-blur">
-              <CardContent className="p-6 text-center">
-                <div className="text-lg font-semibold text-muted-foreground mb-2">Market Status</div>
-                <div className="text-xl font-bold text-primary">Active</div>
-                <Badge variant="default" className="mt-2">24/7</Badge>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Live Crypto Data Section */}
-      <section className="py-20 relative">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-              <span className="text-glow">Live Market Data</span>
-              <span className="text-primary block mt-2">BTC & ETH Funding Rates</span>
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-8">
+              <span className="text-glow">A Different Perspective on Investment.</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Real-time funding rate data from major exchanges, updated every 30 seconds.
+            <p className="text-lg lg:text-xl text-muted-foreground mb-6">
+              We are an independent private investment group guided by entrepreneurial thinking,
+              analytical discipline and a long-term perspective.
+            </p>
+            <p className="text-lg lg:text-xl text-muted-foreground mb-6">
+              Our approach is built around identifying opportunities, understanding their
+              underlying potential and making considered investment decisions.
+            </p>
+            <p className="text-lg lg:text-xl text-muted-foreground">
+              We believe that meaningful value emerges where sound judgment meets vision,
+              experience and the willingness to think independently.
             </p>
           </div>
-          <LiveCryptoData />
         </div>
       </section>
 
-      {/* Social Insights Section */}
-      <section className="py-20 section-overlay">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-              <span className="text-glow">Social Sentiment Analysis</span>
-              <span className="text-primary block mt-2">Real-time Market Sentiment</span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Track social media sentiment, trending topics, and market mood across multiple cryptocurrencies.
-            </p>
-          </div>
-          <SocialInsightsComponent />
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="features-background py-20 relative">
+      {/* Investment Focus – Block 04 (replaces former product/feature area, cards reused) */}
+      <section id="focus" className="py-20 section-overlay scroll-mt-24">
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-              <span className="text-glow">Powerful Features</span>
-              <span className="text-primary block mt-2">for Crypto Analysis</span>
+              <span className="text-glow">Where We See Opportunity.</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Our comprehensive suite of tools provides everything you need to stay ahead in the cryptocurrency market.
+              Our investment interests span selected areas where entrepreneurial ambition,
+              technological progress and evolving markets create new opportunities.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {features.map((feature) => (
-              <Card 
-                key={feature.id}
-                className={`card-hover enhanced-glow card-background-blur transition-all duration-300 cursor-pointer ${
-                  activeCard === feature.id ? 'ring-2 ring-primary scale-105' : ''
-                }`}
-                onMouseEnter={() => setActiveCard(feature.id)}
-                onMouseLeave={() => setActiveCard(null)}
-              >
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {FOCUS_AREAS.map((area) => (
+              <Card key={area.number} className="card-hover enhanced-glow card-background-blur">
                 <CardHeader className="text-center">
                   <div className="mx-auto mb-4 p-3 bg-primary/10 rounded-full w-fit enhanced-glow">
-                    <div className="text-primary">
-                      {feature.icon}
-                    </div>
+                    <div className="text-primary">{area.icon}</div>
                   </div>
-                  <CardTitle className="text-xl mb-2">{feature.title}</CardTitle>
-                  <Badge variant="secondary" className="w-fit mx-auto loading-dots">
-                    {feature.status}
-                  </Badge>
+                  <p className="text-sm tracking-widest text-primary mb-2">{area.number}</p>
+                  <CardTitle className="text-xl mb-2">{area.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <CardDescription className="text-center text-muted-foreground">
-                    {feature.description}
+                    {area.description}
                   </CardDescription>
                 </CardContent>
               </Card>
@@ -240,61 +207,111 @@ function App() {
         </div>
       </section>
 
-      {/* News & Analysis Section */}
-      <section className="py-20 section-overlay">
+      {/* Investment Approach – Block 05 (replaces former features area, cards reused) */}
+      <section id="approach" className="py-20 section-overlay scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-glow">
-              Live News & Analysis
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">
+              <span className="text-glow">Conviction Over Convention.</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Stay informed with real-time cryptocurrency news and market analysis.
+              We believe that successful investment begins long before capital is committed. It
+              starts with understanding, critical evaluation and the ability to recognize
+              opportunities beyond conventional perspectives.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Card className="card-hover enhanced-glow card-background-blur">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5 text-primary" />
-                  Market Trends
-                </CardTitle>
-                <CardDescription>
-                  Real-time analysis of market trends and price movements across major cryptocurrencies.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Badge variant="secondary" className="loading-dots">Coming Soon</Badge>
-              </CardContent>
-            </Card>
-            
-            <Card className="card-hover enhanced-glow card-background-blur">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-primary" />
-                  Live Activity Feed
-                </CardTitle>
-                <CardDescription>
-                  Track live market activities, whale movements, and significant trading events.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Badge variant="secondary" className="loading-dots">Coming Soon</Badge>
-              </CardContent>
-            </Card>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+            {PRINCIPLES.map((principle) => (
+              <Card key={principle.number} className="card-hover enhanced-glow card-background-blur">
+                <CardHeader className="text-center">
+                  <div className="mx-auto mb-4 p-3 bg-primary/10 rounded-full w-fit enhanced-glow">
+                    <div className="text-primary">{principle.icon}</div>
+                  </div>
+                  <p className="text-sm tracking-widest text-primary mb-2">{principle.number}</p>
+                  <CardTitle className="text-xl mb-2">{principle.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-center text-muted-foreground">
+                    {principle.description}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Footer */}
+      {/* Partnerships – Block 06 (replaces former news/community area) */}
+      <section id="partnerships" className="py-20 section-overlay scroll-mt-24">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-8">
+              <span className="text-glow">
+                The Right Opportunities Begin with the Right Connections.
+              </span>
+            </h2>
+            <p className="text-lg lg:text-xl text-muted-foreground mb-6">
+              We welcome conversations with entrepreneurs, business owners, innovators and
+              strategic partners who share an interest in developing meaningful opportunities.
+            </p>
+            <p className="text-lg lg:text-xl text-muted-foreground mb-8">
+              Our focus is on substance, mutual understanding and the potential for long-term
+              collaboration.
+            </p>
+            <Button asChild size="lg" variant="outline" className="enhanced-glow text-lg px-8 py-6">
+              <a href="#contact">START A CONVERSATION</a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact – Block 07 */}
+      <section id="contact" className="py-20 section-overlay scroll-mt-24">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-8">
+              <span className="text-glow">Let&apos;s Explore What&apos;s Possible.</span>
+            </h2>
+            <p className="text-lg lg:text-xl text-muted-foreground mb-8">
+              For selected business opportunities, strategic partnerships and investment-related
+              enquiries, we welcome direct contact.
+            </p>
+            {/*
+              Placeholder per project briefing: no contact address is published yet.
+              Replace the disabled button with a real mailto: link (or working form)
+              once a reachable address has been confirmed — do not invent an address.
+            */}
+            <Button size="lg" className="enhanced-glow text-lg px-8 py-6" disabled>
+              GET IN TOUCH
+            </Button>
+            <p className="text-sm text-muted-foreground mt-4">
+              Contact details will be published here shortly.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer – Block 08 */}
       <footer className="border-t border-border/40 py-8 section-overlay">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center space-x-3 mb-4">
-            <img src={logo} alt="TRusTLogIQ" className="h-8 w-auto" />
+            <img src={logo} alt={GROUP_NAME} className="h-8 w-auto" />
           </div>
-          <p className="text-muted-foreground">
-            © 2024 TRusTLogIQ. Advanced AI-powered cryptocurrency analysis platform.
-          </p>
+          <p className="font-semibold mb-1">{GROUP_NAME}</p>
+          <p className="text-muted-foreground mb-4">Independent Private Investment Group</p>
+          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 text-sm">
+            <a href="/privacy/" className="text-muted-foreground hover:text-foreground transition-colors">
+              Privacy Policy
+            </a>
+            <a href="/legal-notice/" className="text-muted-foreground hover:text-foreground transition-colors">
+              Legal Notice
+            </a>
+            <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors">
+              Contact
+            </a>
+          </nav>
+          <p className="text-muted-foreground">© 2026 {GROUP_NAME}. All rights reserved.</p>
         </div>
       </footer>
     </div>
@@ -302,4 +319,3 @@ function App() {
 }
 
 export default App
-

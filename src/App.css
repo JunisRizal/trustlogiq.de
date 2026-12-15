@@ -42,74 +42,74 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.375rem;
   /* Custom TRusTLogIQ Dark Blue Theme */
-  --background: #0a0e1a;
+  --background: #101B2A;
   --foreground: #ffffff;
-  --card: #1a1a2e;
+  --card: #172536;
   --card-foreground: #ffffff;
-  --popover: #1a1a2e;
+  --popover: #172536;
   --popover-foreground: #ffffff;
-  --primary: #00d4ff;
-  --primary-foreground: #0a0e1a;
-  --secondary: #16213e;
+  --primary: #8CAFCB;
+  --primary-foreground: #101B2A;
+  --secondary: #172536;
   --secondary-foreground: #ffffff;
   --muted: #4a5568;
-  --muted-foreground: #e2e8f0;
-  --accent: #00bcd4;
-  --accent-foreground: #0a0e1a;
+  --muted-foreground: #C5D0DC;
+  --accent: #8CAFCB;
+  --accent-foreground: #101B2A;
   --destructive: #ef4444;
-  --border: #374151;
-  --input: #374151;
-  --ring: #00d4ff;
-  --chart-1: #00d4ff;
-  --chart-2: #00bcd4;
+  --border: #2C3E55;
+  --input: #2C3E55;
+  --ring: #8CAFCB;
+  --chart-1: #8CAFCB;
+  --chart-2: #8CAFCB;
   --chart-3: #4a5568;
   --chart-4: #718096;
-  --chart-5: #e2e8f0;
-  --sidebar: #1a1a2e;
+  --chart-5: #C5D0DC;
+  --sidebar: #172536;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #00d4ff;
-  --sidebar-primary-foreground: #0a0e1a;
-  --sidebar-accent: #16213e;
+  --sidebar-primary: #8CAFCB;
+  --sidebar-primary-foreground: #101B2A;
+  --sidebar-accent: #172536;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #374151;
-  --sidebar-ring: #00d4ff;
+  --sidebar-border: #2C3E55;
+  --sidebar-ring: #8CAFCB;
 }
 
 .dark {
   /* Same as root for consistent dark theme */
-  --background: #0a0e1a;
+  --background: #101B2A;
   --foreground: #ffffff;
-  --card: #1a1a2e;
+  --card: #172536;
   --card-foreground: #ffffff;
-  --popover: #1a1a2e;
+  --popover: #172536;
   --popover-foreground: #ffffff;
-  --primary: #00d4ff;
-  --primary-foreground: #0a0e1a;
-  --secondary: #16213e;
+  --primary: #8CAFCB;
+  --primary-foreground: #101B2A;
+  --secondary: #172536;
   --secondary-foreground: #ffffff;
   --muted: #4a5568;
-  --muted-foreground: #e2e8f0;
-  --accent: #00bcd4;
-  --accent-foreground: #0a0e1a;
+  --muted-foreground: #C5D0DC;
+  --accent: #8CAFCB;
+  --accent-foreground: #101B2A;
   --destructive: #ef4444;
-  --border: #374151;
-  --input: #374151;
-  --ring: #00d4ff;
-  --chart-1: #00d4ff;
-  --chart-2: #00bcd4;
+  --border: #2C3E55;
+  --input: #2C3E55;
+  --ring: #8CAFCB;
+  --chart-1: #8CAFCB;
+  --chart-2: #8CAFCB;
   --chart-3: #4a5568;
   --chart-4: #718096;
-  --chart-5: #e2e8f0;
-  --sidebar: #1a1a2e;
+  --chart-5: #C5D0DC;
+  --sidebar: #172536;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #00d4ff;
-  --sidebar-primary-foreground: #0a0e1a;
-  --sidebar-accent: #16213e;
+  --sidebar-primary: #8CAFCB;
+  --sidebar-primary-foreground: #101B2A;
+  --sidebar-accent: #172536;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #374151;
-  --sidebar-ring: #00d4ff;
+  --sidebar-border: #2C3E55;
+  --sidebar-ring: #8CAFCB;
 }
 
 @layer base {
@@ -118,13 +118,14 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: Inter, Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 }
 
 /* Custom styles for TRusTLogIQ */
 .hero-background {
   background-image: 
-    linear-gradient(135deg, rgba(10, 14, 26, 0.15) 0%, rgba(26, 26, 46, 0.1) 50%, rgba(22, 33, 62, 0.15) 100%),
+    linear-gradient(135deg, rgba(16, 27, 42, 0.45) 0%, rgba(23, 37, 54, 0.3) 50%, rgba(23, 37, 54, 0.45) 100%),
     url('/hero-bg.png');
   background-size: cover;
   background-position: 50% 40%;
@@ -132,9 +133,15 @@
   background-attachment: fixed;
 }
 
+/* Keep hero paragraph text readable over the bright earth horizon (image/layout unchanged).
+   Headline excluded: its gradient-clipped text would show the shadow through the glyphs. */
+.hero-background p {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
 .features-background {
   background-image: 
-    linear-gradient(135deg, rgba(10, 14, 26, 0.15) 0%, rgba(26, 26, 46, 0.1) 50%, rgba(22, 33, 62, 0.15) 100%),
+    linear-gradient(135deg, rgba(16, 27, 42, 0.15) 0%, rgba(23, 37, 54, 0.1) 50%, rgba(23, 37, 54, 0.15) 100%),
     url('/hero-bg.png');
   background-size: cover;
   background-position: 50% 40%;
@@ -150,9 +157,9 @@
   right: 0;
   bottom: 0;
   background-image: 
-    radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(0, 188, 212, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(0, 212, 255, 0.04) 0%, transparent 50%);
+    radial-gradient(circle at 20% 80%, rgba(140, 175, 203, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(140, 175, 203, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(140, 175, 203, 0.04) 0%, transparent 50%);
   animation: float 20s ease-in-out infinite;
 }
 
@@ -163,16 +170,16 @@
 }
 
 .glow-effect {
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 20px rgba(140, 175, 203, 0.3);
   transition: box-shadow 0.3s ease;
 }
 
 .glow-effect:hover {
-  box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  box-shadow: 0 0 30px rgba(140, 175, 203, 0.5);
 }
 
 .text-glow {
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  text-shadow: 0 0 10px rgba(140, 175, 203, 0.5);
 }
 
 
@@ -185,8 +192,8 @@
   right: 0;
   bottom: 0;
   background-image: 
-    radial-gradient(circle at 60% 70%, rgba(0, 188, 212, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.06) 0%, transparent 40%);
+    radial-gradient(circle at 60% 70%, rgba(140, 175, 203, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 30% 30%, rgba(140, 175, 203, 0.06) 0%, transparent 40%);
   animation: float-reverse 25s ease-in-out infinite;
   z-index: 1;
 }
@@ -210,7 +217,7 @@
   position: absolute;
   width: 2px;
   height: 2px;
-  background: #00d4ff;
+  background: #8CAFCB;
   border-radius: 50%;
   animation: twinkle 3s infinite;
 }
@@ -239,7 +246,7 @@
   left: -2px;
   right: -2px;
   bottom: -2px;
-  background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+  background: linear-gradient(45deg, transparent, rgba(140, 175, 203, 0.3), transparent);
   border-radius: inherit;
   z-index: -1;
   opacity: 0;
@@ -263,10 +270,10 @@
 
 @keyframes pulse-glow {
   0%, 100% { 
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 20px rgba(140, 175, 203, 0.3);
   }
   50% { 
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.6), 0 0 40px rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 30px rgba(140, 175, 203, 0.6), 0 0 40px rgba(140, 175, 203, 0.3);
   }
 }
 
@@ -284,12 +291,12 @@ html {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 
     0 20px 40px rgba(0, 0, 0, 0.3),
-    0 0 30px rgba(0, 212, 255, 0.2);
+    0 0 30px rgba(140, 175, 203, 0.2);
 }
 
 /* Text animations */
 .text-animate {
-  background: linear-gradient(45deg, #ffffff, #00d4ff, #ffffff);
+  background: linear-gradient(45deg, #ffffff, #8CAFCB, #ffffff);
   background-size: 200% 200%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -323,11 +330,11 @@ html {
   }
   
   .glow-effect {
-    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 10px rgba(140, 175, 203, 0.2);
   }
   
   .glow-effect:hover {
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 15px rgba(140, 175, 203, 0.3);
   }
 }
 
@@ -359,8 +366,8 @@ html {
   right: 0;
   bottom: 0;
   background: 
-    radial-gradient(ellipse at top, rgba(0, 212, 255, 0.1) 0%, transparent 70%),
-    radial-gradient(ellipse at bottom, rgba(0, 188, 212, 0.08) 0%, transparent 70%);
+    radial-gradient(ellipse at top, rgba(140, 175, 203, 0.1) 0%, transparent 70%),
+    radial-gradient(ellipse at bottom, rgba(140, 175, 203, 0.08) 0%, transparent 70%);
   pointer-events: none;
   z-index: 1;
 }
@@ -369,7 +376,7 @@ html {
 .content-overlay {
   position: relative;
   z-index: 2;
-  background: rgba(10, 14, 26, 0.3);
+  background: rgba(16, 27, 42, 0.3);
   backdrop-filter: blur(1px);
   border-radius: 12px;
   padding: 2rem;
@@ -393,15 +400,15 @@ html {
 
 /* Enhanced card effects over background */
 .card-background-blur {
-  background: rgba(26, 26, 46, 0.85);
+  background: rgba(23, 37, 54, 0.85);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(140, 175, 203, 0.2);
 }
 
 /* Improved section backgrounds */
 .section-overlay {
   background: 
-    linear-gradient(135deg, rgba(10, 14, 26, 0.95) 0%, rgba(26, 26, 46, 0.9) 100%);
+    linear-gradient(135deg, rgba(16, 27, 42, 0.95) 0%, rgba(23, 37, 54, 0.9) 100%);
   backdrop-filter: blur(2px);
 }
 
