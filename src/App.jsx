@@ -277,17 +277,9 @@ function App() {
               For selected business opportunities, strategic partnerships and investment-related
               enquiries, we welcome direct contact.
             </p>
-            {/*
-              Placeholder per project briefing: no contact address is published yet.
-              Replace the disabled button with a real mailto: link (or working form)
-              once a reachable address has been confirmed — do not invent an address.
-            */}
-            <Button size="lg" className="enhanced-glow text-lg px-8 py-6" disabled>
-              GET IN TOUCH
+            <Button asChild size="lg" className="enhanced-glow text-lg px-8 py-6">
+              <a href="mailto:jk@trustlogiq.de">GET IN TOUCH</a>
             </Button>
-            <p className="text-sm text-muted-foreground mt-4">
-              Contact details will be published here shortly.
-            </p>
           </div>
         </div>
       </section>
