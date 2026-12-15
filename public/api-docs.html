@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustLogiq API Documentation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f8fafc;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .endpoint {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .method {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: white;
+            font-size: 12px;
+        }
+        .get { background: #10b981; }
+        .url {
+            font-family: 'Monaco', 'Consolas', monospace;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .response {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+        .test-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .test-btn:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔐 TrustLogiq API</h1>
+        <p>Real-time cryptocurrency and security data API for brother websites</p>
+        <p><strong>Base URL:</strong> https://your-site.netlify.app/.netlify/functions/api</p>
+    </div>
+
+    <div class="endpoint">
+        <h3><span class="method get">GET</span> Health Check</h3>
+        <div class="url">/api/v1/health</div>
+        <p>Check if the API is operational and services are running.</p>
+        <button class="test-btn" onclick="testEndpoint('/api/v1/health')">Test Endpoint</button>
+        <div class="response" id="health-response">Click "Test Endpoint" to see response</div>
+    </div>
+
+    <div class="endpoint">
+        <h3><span class="method get">GET</span> BTC Open Interest</h3>
+        <div class="url">/api/v1/btc-open-interest</div>
+        <p>Get real-time Bitcoin Open Interest data from Coinglass API (updated every 30 seconds).</p>
+        <button class="test-btn" onclick="testEndpoint('/api/v1/btc-open-interest')">Test Endpoint</button>
+        <div class="response" id="btc-response">Click "Test Endpoint" to see response</div>
+    </div>
+
+    <div class="endpoint">
+        <h3><span class="method get">GET</span> Live Security Data</h3>
+        <div class="url">/api/v1/live-data</div>
+        <p>Get live security metrics including threats, uptime, and system health.</p>
+        <button class="test-btn" onclick="testEndpoint('/api/v1/live-data')">Test Endpoint</button>
+        <div class="response" id="live-response">Click "Test Endpoint" to see response</div>
+    </div>
+
+    <div class="endpoint">
+        <h3><span class="method get">GET</span> All Shareable Data</h3>
+        <div class="url">/api/v1/shareable-data</div>
+        <p>Get combined data from all sources - security metrics and cryptocurrency data.</p>
+        <button class="test-btn" onclick="testEndpoint('/api/v1/shareable-data')">Test Endpoint</button>
+        <div class="response" id="shareable-response">Click "Test Endpoint" to see response</div>
+    </div>
+
+    <div class="endpoint">
+        <h3>🌐 CORS Support</h3>
+        <p>All endpoints support CORS and can be accessed from any domain:</p>
+        <div class="response">
+// JavaScript fetch example
+fetch('https://your-site.netlify.app/.netlify/functions/api/api/v1/btc-open-interest')
+  .then(response => response.json())
+  .then(data => console.log(data));
+
+// jQuery example
+$.getJSON('https://your-site.netlify.app/.netlify/functions/api/api/v1/live-data')
+  .done(function(data) {
+    console.log(data);
+  });
+        </div>
+    </div>
+
+    <div class="endpoint">
+        <h3>📊 Data Update Frequencies</h3>
+        <ul>
+            <li><strong>BTC Open Interest:</strong> Every 30 seconds (Coinglass API rate limit)</li>
+            <li><strong>Security Metrics:</strong> Every 5 seconds</li>
+            <li><strong>Health Check:</strong> Real-time</li>
+        </ul>
+    </div>
+
+    <script>
+        async function testEndpoint(path) {
+            const responseId = path.split('/').pop() + '-response';
+            const responseDiv = document.getElementById(responseId);
+            
+            responseDiv.textContent = 'Loading...';
+            
+            try {
+                // For demo purposes, we'll simulate the response
+                // In production, this would call the actual API
+                const response = await simulateAPIResponse(path);
+                responseDiv.textContent = JSON.stringify(response, null, 2);
+            } catch (error) {
+                responseDiv.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        // Simulate API responses for demo
+        function simulateAPIResponse(path) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const responses = {
+                        '/api/v1/health': {
+                            success: true,
+                            timestamp: new Date().toISOString(),
+                            status: 'operational',
+                            services: { liveData: true, coinglass: true }
+                        },
+                        '/api/v1/btc-open-interest': {
+                            success: true,
+                            timestamp: new Date().toISOString(),
+                            data: {
+                                symbol: 'BTC',
+                                openInterest: 32450,
+                                change24h: 2.5,
+                                source: 'coinglass-api'
+                            }
+                        },
+                        '/api/v1/live-data': {
+                            success: true,
+                            timestamp: new Date().toISOString(),
+                            data: {
+                                uptime: 99.9,
+                                threatsBlocked: 10147,
+                                activeThreats: 2,
+                                systemHealth: 98,
+                                btcOpenInterest: 32450
+                            }
+                        },
+                        '/api/v1/shareable-data': {
+                            success: true,
+                            timestamp: new Date().toISOString(),
+                            data: {
+                                trustlogiq: { uptime: 99.9, threats: 2 },
+                                coinglass: { btcOpenInterest: 32450 }
+                            }
+                        }
+                    };
+                    resolve(responses[path] || { error: 'Endpoint not found' });
+                }, 500);
+            });
+        }
+    </script>
+</body>
+</html>
