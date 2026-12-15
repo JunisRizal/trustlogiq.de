@@ -251,6 +251,7 @@ function App() {
         aria-hidden="true"
       >
         <div className="kenburns-bg" />
+        <div className="sunrise-glow" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#101B2A]/45 via-transparent to-[#101B2A]/55" />
       </div>
 
