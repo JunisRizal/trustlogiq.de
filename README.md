@@ -32,8 +32,10 @@ These placeholders must be completed — nothing was invented:
 1. Confirm the final group name (currently the provisional wordmark **TrustLogiq**).
 2. Add a real, reachable contact address for the “GET IN TOUCH” button in
    `src/App.jsx` (currently disabled; no address is published yet).
-3. Replace the placeholder pages `public/legal-notice/` and `public/privacy/` with the
-   legally reviewed operator information, privacy policy and any cookie/tracking settings.
+3. Complete the placeholder pages `public/legal-notice/` and `public/privacy/` (operator
+   Kohlhoff Beteiligungs UG, Knobelsdorffstraße 28, 14059 Berlin is already entered):
+   add the remaining legally required contact details, legally review both pages and
+   confirm any cookie/tracking settings.
 4. Confirm in Netlify: repository connection, custom domain `trustlogiq.de` (+ `www`),
    and HTTPS certificate (apex currently shows an SSL error).
 
@@ -46,5 +48,5 @@ These placeholders must be completed — nothing was invented:
 - [x] Navigation and buttons point to the new sections
 - [x] Production build verified
 - [ ] Contact route functional (blocked on item 2 above)
-- [ ] Legal notice & privacy policy complete (blocked on item 3 above)
+- [ ] Legal notice & privacy policy complete (operator entered; blocked on item 3 above)
 - [ ] Desktop/mobile visual check after item 2/3, then publish
