@@ -60,7 +60,10 @@ These placeholders must be completed — nothing was invented:
 - [x] New texts (briefing §6) and meta data (§9) implemented
 - [x] Navigation and buttons point to the new sections
 - [x] Production build verified
-- [x] Contact route functional (“GET IN TOUCH” links to `mailto:jk@trustlogiq.de`)
+- [x] Contact route functional (“GET IN TOUCH”/“START A CONVERSATION” link to
+      `mailto:jk@trustlogiq.de`; contact form in the Contact section delivers via
+      FormSubmit to the same address — first submission triggers a one-time
+      activation email FormSubmit sends to that mailbox, which must be confirmed)
 - [x] Legal notice & privacy policy drafted from the provided operator/contact data and the site as implemented
 - [ ] Legal review of both pages (item 2 above)
 - [ ] Desktop/mobile visual check after item 2, then publish

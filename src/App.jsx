@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Building2,
@@ -288,6 +290,82 @@ function App() {
                 jk@trustlogiq.de
               </a>
             </p>
+
+            {/*
+              Contact form adapted from the holzseb site (JunisRizal/holzseb):
+              same field pattern and honeypot anti-spam field, fields reduced to
+              what this corporate site needs. Delivery via FormSubmit to the
+              confirmed address above (first submission triggers an activation
+              email that the mailbox owner must confirm once).
+            */}
+            <form
+              method="POST"
+              action="https://formsubmit.co/jk@trustlogiq.de"
+              className="max-w-xl mx-auto mt-12 text-left"
+            >
+              <input type="text" name="_honeypot" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+              <input type="hidden" name="_subject" value="New enquiry via trustlogiq.de contact form" />
+              <input type="hidden" name="_next" value="https://trustlogiq.de/danke/" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="vorname" className="block text-sm text-muted-foreground mb-2">
+                    First name *
+                  </label>
+                  <Input id="vorname" name="vorname" type="text" autoComplete="given-name" required />
+                </div>
+                <div>
+                  <label htmlFor="nachname" className="block text-sm text-muted-foreground mb-2">
+                    Last name
+                  </label>
+                  <Input id="nachname" name="nachname" type="text" autoComplete="family-name" />
+                </div>
+                <div>
+                  <label htmlFor="firma" className="block text-sm text-muted-foreground mb-2">
+                    Company
+                  </label>
+                  <Input id="firma" name="firma" type="text" autoComplete="organization" />
+                </div>
+                <div>
+                  <label htmlFor="telefon" className="block text-sm text-muted-foreground mb-2">
+                    Phone
+                  </label>
+                  <Input id="telefon" name="telefon" type="tel" autoComplete="tel" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="email" className="block text-sm text-muted-foreground mb-2">
+                    Email *
+                  </label>
+                  <Input id="email" name="email" type="email" autoComplete="email" required />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="anliegen" className="block text-sm text-muted-foreground mb-2">
+                    Enquiry type
+                  </label>
+                  <select
+                    id="anliegen"
+                    name="anliegen"
+                    className="flex h-10 w-full rounded-md border border-input bg-[#172536] px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-transparent"
+                    defaultValue="Partnership"
+                  >
+                    <option>Partnership</option>
+                    <option>Business opportunity</option>
+                    <option>Investment-related enquiry</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="message" className="block text-sm text-muted-foreground mb-2">
+                    Message *
+                  </label>
+                  <Textarea id="message" name="message" rows={5} required />
+                </div>
+              </div>
+              <Button type="submit" size="lg" className="enhanced-glow text-lg px-8 py-6 mt-6 w-full sm:w-auto">
+                SEND MESSAGE
+              </Button>
+            </form>
           </div>
         </div>
       </section>
