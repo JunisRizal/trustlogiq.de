@@ -260,7 +260,7 @@ function App() {
               collaboration.
             </p>
             <Button asChild size="lg" variant="outline" className="enhanced-glow text-lg px-8 py-6">
-              <a href="#contact">START A CONVERSATION</a>
+              <a href="mailto:jk@trustlogiq.de">START A CONVERSATION</a>
             </Button>
           </div>
         </div>
@@ -280,6 +280,14 @@ function App() {
             <Button asChild size="lg" className="enhanced-glow text-lg px-8 py-6">
               <a href="mailto:jk@trustlogiq.de">GET IN TOUCH</a>
             </Button>
+            <p className="text-sm text-muted-foreground mt-4">
+              <a
+                href="mailto:jk@trustlogiq.de"
+                className="hover:text-foreground underline underline-offset-4 transition-colors"
+              >
+                jk@trustlogiq.de
+              </a>
+            </p>
           </div>
         </div>
       </section>
