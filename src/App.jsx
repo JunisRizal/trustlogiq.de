@@ -244,15 +244,19 @@ function App() {
         </div>
       </section>
 
-      {/* Partnerships – Block 06 (replaces former news/community area).
-          Animated earth background (slow Ken Burns zoom, see App.css). */}
-      <section id="partnerships" className="py-20 relative overflow-hidden scroll-mt-24">
-        <div className="kenburns-bg" aria-hidden="true" />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-[#101B2A]/80 via-[#101B2A]/55 to-[#101B2A]/85"
-          aria-hidden="true"
-        />
-        <div className="container mx-auto px-4 relative z-10">
+      {/* Visual band between Approach and Partnerships (like General Atlantic's
+          "turning-world" cover): animated earth background, purely decorative. */}
+      <div
+        className="relative overflow-hidden h-[clamp(260px,42vh,480px)]"
+        aria-hidden="true"
+      >
+        <div className="kenburns-bg" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#101B2A]/45 via-transparent to-[#101B2A]/55" />
+      </div>
+
+      {/* Partnerships – Block 06 (replaces former news/community area) */}
+      <section id="partnerships" className="py-20 section-overlay scroll-mt-24">
+        <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl lg:text-4xl font-bold mb-8">
               <span className="text-glow">

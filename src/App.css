@@ -422,7 +422,7 @@ html {
   background-size: cover;
   background-position: 50% 40%;
   background-repeat: no-repeat;
-  animation: kenburns 30s ease-in-out infinite alternate;
+  animation: kenburns 16s ease-in-out infinite alternate;
   will-change: transform;
 }
 
