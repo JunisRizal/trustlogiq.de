@@ -21,9 +21,19 @@ npm run build # production build into dist/
 
 ## Deployment (trustlogiq.de)
 
-Static Vite/React build, deployed via Netlify (`netlify.toml`: build `npm run build`,
-publish `dist/`). The domain `trustlogiq.de` already points to Netlify (DNS via UDAG);
-connect this repository in Netlify and assign the domain before going live.
+Static Vite/React build on Netlify (`netlify.toml`: build `npm run build`, publish `dist/`).
+
+- Netlify project: **trustlogiq-de** (`71b20a01-28a3-46fc-b655-0c7853ee2c83`),
+  production URL <https://trustlogiq-de.netlify.app> (live).
+- Custom domain `trustlogiq.de` is not assigned yet: Netlify rejects it with
+  “custom_domain / domain_aliases: is owned by another account” — the domain is still
+  claimed by an older Netlify project (`celiphili-llm`, likely under a different Netlify
+  login). Free it by removing the domain from that project (in the account that owns it)
+  or via Netlify Support, then assign it to trustlogiq-de. The apex DNS record already
+  points to Netlify (A `75.2.60.5`); afterwards, change the `www` CNAME at the registrar
+  (UDAG) from `celiphili-llm.netlify.app` to `trustlogiq-de.netlify.app`.
+- Deploys are currently manual (`netlify deploy --prod --dir dist` after `npm run build`);
+  for deploy-on-push, link this repository in the project's continuous-deployment settings.
 
 ## Open items before publication
 
@@ -35,8 +45,9 @@ These placeholders must be completed — nothing was invented:
    `jk@trustlogiq.de`, HRB 202248 B, VAT ID 27 / 391 / 50036 and EORI No.
    DE430340873935521 are entered). The privacy policy describes the processing as implemented:
    Netlify hosting/access data and email enquiries, no cookies, tracking or external fonts.
-3. Confirm in Netlify: repository connection, custom domain `trustlogiq.de` (+ `www`),
-   and HTTPS certificate (apex currently shows an SSL error).
+3. Free the custom domain `trustlogiq.de` in Netlify (see Deployment above), assign it
+   (plus `www`) and let Netlify provision the HTTPS certificate; optionally link this
+   repository for deploy-on-push.
 
 ## Quality checklist (briefing §8)
 
