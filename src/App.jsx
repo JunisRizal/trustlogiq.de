@@ -316,7 +316,7 @@ function App() {
             >
               <input type="text" name="_honeypot" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
               <input type="hidden" name="_subject" value="New enquiry via trustlogiq.de contact form" />
-              <input type="hidden" name="_next" value="http://trustlogiq.de/danke/" />
+              <input type="hidden" name="_next" value="https://trustlogiq.de/danke/" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
