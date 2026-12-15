@@ -32,10 +32,20 @@ DNS at the registrar (United Domains/UDAG) for the custom domain — mail record
   `185.199.110.153`, `185.199.111.153` (replace the former Netlify A `75.2.60.5`).
 - `www.trustlogiq.de`: CNAME `junisrizal.github.io` (replace `celiphili-llm.netlify.app`).
 
-A mirror build also remains deployed on Netlify (project **trustlogiq-de**,
-<https://trustlogiq-de.netlify.app>), but the custom domain cannot be assigned there:
-Netlify rejects it with “is owned by another account” because an older, inaccessible
-Netlify project (`celiphili-llm`) still claims it.
+HTTPS completed 15 Dec 2026: the custom domain was removed and re-added in the
+repo's Pages settings to restart certificate provisioning. Let's Encrypt
+certificate for `trustlogiq.de` + `www.trustlogiq.de` issued (expires
+2027-03-15; GitHub renews automatically while DNS points to GitHub Pages —
+re-check in Feb 2027) and “Enforce HTTPS” is enabled. Production URL:
+<https://trustlogiq.de>.
+
+> **Legacy mirror — not production:** A mirror build also remains deployed on
+> Netlify (project **trustlogiq-de**, <https://trustlogiq-de.netlify.app>).
+> It may diverge from production and must not be linked or edited for the
+> live site; `trustlogiq.de` is served solely by GitHub Pages. The custom
+> domain cannot be assigned on Netlify: it rejects it with “is owned by
+> another account” because an older, inaccessible Netlify project
+> (`celiphili-llm`) still claims it.
 
 ## Open items before publication
 
@@ -47,10 +57,15 @@ These placeholders must be completed — nothing was invented:
    `jk@trustlogiq.de`, HRB 202248 B, VAT ID 27 / 391 / 50036 and EORI No.
    DE430340873935521 are entered). The privacy policy describes the processing as implemented:
    GitHub Pages hosting/access data and email enquiries, no cookies, tracking or external fonts.
-3. DNS at United Domains updated and verified (apex A → GitHub Pages IPs,
-   `www` CNAME → `junisrizal.github.io`; MX/SPF unchanged). Remaining: GitHub's TLS
-   certificate provision (automatic after DNS propagation) and enabling
-   “Enforce HTTPS” in the repo's Pages settings once the certificate is issued.
+3. ~~DNS/TLS~~ — **Done 15 Dec 2026:** DNS at United Domains verified (apex
+   A → GitHub Pages IPs, `www` CNAME → `junisrizal.github.io`; MX/SPF
+   unchanged), TLS certificate issued and “Enforce HTTPS” enabled
+   (see Deployment above).
+4. **Recommended:** Verify the domain for the personal account (Profile
+   settings → Pages → Add a domain, TXT record
+   `_github-pages-challenge-JunisRizal.trustlogiq.de` at UDAG, keep the TXT
+   record permanently). Not required for HTTPS; protects the domain against
+   takeover if the repo/Pages is ever unlinked.
 
 ## Quality checklist (briefing §8)
 
@@ -65,5 +80,7 @@ These placeholders must be completed — nothing was invented:
       FormSubmit to the same address — first submission triggers a one-time
       activation email FormSubmit sends to that mailbox, which must be confirmed)
 - [x] Legal notice & privacy policy drafted from the provided operator/contact data and the site as implemented
+- [x] DNS verified, TLS certificate issued and HTTPS enforced (15 Dec 2026)
+- [ ] Verify domain for personal account (open item 4 above)
 - [ ] Legal review of both pages (item 2 above)
-- [ ] Desktop/mobile visual check after item 2, then publish
+- [ ] Desktop/mobile visual check after item 2, then publish externally
